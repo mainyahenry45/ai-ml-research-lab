@@ -1,0 +1,7 @@
+samples:
+  - sample_01
+  - sample_02
+reference: resources/Homo_sapiens_assembly38.fasta
+intervals: resources/targets.interval_list
+gatk: gatk
+threads: 4
