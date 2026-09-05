@@ -1,0 +1,48 @@
+configfile: "config.yaml"
+
+SAMPLES = config["samples"]
+REF = config["reference"]
+GATK = config["gatk"]
+
+rule all:
+    input:
+        "results/cohort.filtered.vcf.gz"
+
+rule haplotype_caller:
+    input:
+        bam="data/{sample}.bam",
+        bai="data/{sample}.bam.bai"
+    output:
+        gvcf="results/gvcf/{sample}.g.vcf.gz"
+    params:
+        intervals=config["intervals"]
+    threads: config["threads"]
+    shell:
+        "{GATK} HaplotypeCaller -R {REF} -I {input.bam} "
+        "-L {params.intervals} -O {output.gvcf} -ERC GVCF"
+
+rule combine_gvcfs:
+    input:
+        expand("results/gvcf/{sample}.g.vcf.gz", sample=SAMPLES)
+    output:
+        temp("results/cohort.g.vcf.gz")
+    run:
+        variants = " ".join(f"--variant {p}" for p in input)
+        shell(f"{GATK} CombineGVCFs -R {REF} {variants} -O {output}")
+
+rule genotype_gvcfs:
+    input:
+        "results/cohort.g.vcf.gz"
+    output:
+        temp("results/cohort.raw.vcf.gz")
+    shell:
+        "{GATK} GenotypeGVCFs -R {REF} -V {input} -O {output}"
+
+rule hard_filter:
+    input:
+        "results/cohort.raw.vcf.gz"
+    output:
+        "results/cohort.filtered.vcf.gz"
+    shell:
+        "{GATK} VariantFiltration -R {REF} -V {input} -O {output} "
+        "--filter-name LOW_QUAL --filter-expression 'QD < 2.0 || FS > 60.0'"
