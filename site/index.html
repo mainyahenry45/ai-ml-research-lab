@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Leah Wamaitha — bioinformatics and machine-learning portfolio focused on reproducible genomics, RNA-seq, and single-cell analysis.">
+  <meta name="theme-color" content="#07111f">
+  <title>Leah Wamaitha | Bioinformatics &amp; Machine Learning</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="identity" href="#top" aria-label="Leah Wamaitha, home">
+        <span class="monogram" aria-hidden="true">LW</span>
+        <span>Leah Wamaitha</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <a href="#work">Work</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#education">Education</a>
+        <a class="nav-contact" href="mailto:wamaithaleah485@gmail.com">Email</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="shell hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Bioinformatics · Machine Learning · Reproducible Research</p>
+          <h1>Computational biology work built to be checked, rerun, and trusted.</h1>
+          <p class="hero-summary">I develop analysis workflows for genomic, transcriptomic, and single-cell data, combining statistical reasoning with clean, reproducible software.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#work">View project demonstrations</a>
+            <a class="button button-secondary" href="mailto:wamaithaleah485@gmail.com">wamaithaleah485@gmail.com</a>
+          </div>
+        </div>
+        <aside class="research-card" aria-label="Technical profile summary">
+          <div class="card-kicker"><span class="status-dot"></span> Technical profile</div>
+          <dl>
+            <div><dt>Focus</dt><dd>Omics analysis + ML</dd></div>
+            <div><dt>Core languages</dt><dd>Python · R</dd></div>
+            <div><dt>Workflow layer</dt><dd>Nextflow · Snakemake</dd></div>
+            <div><dt>Environment</dt><dd>Docker · Git · Linux</dd></div>
+          </dl>
+          <div class="mini-plot" aria-hidden="true">
+            <span style="--h: 38%"></span><span style="--h: 62%"></span><span style="--h: 49%"></span><span style="--h: 82%"></span><span style="--h: 67%"></span><span style="--h: 92%"></span><span style="--h: 76%"></span><span style="--h: 100%"></span>
+          </div>
+          <p class="card-note">Master of Computer and Information Technology<br>University of Pennsylvania</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="principles" aria-label="Working principles">
+      <div class="shell principles-grid">
+        <div><span>01</span><strong>Biology-aware validation</strong><p>Splits and metrics chosen around donors, batches, chromosomes, and biological replicates.</p></div>
+        <div><span>02</span><strong>Reproducible execution</strong><p>Pinned environments, versioned configuration, clear inputs, and portable workflows.</p></div>
+        <div><span>03</span><strong>Honest interpretation</strong><p>Assumptions, error modes, limitations, and evidence are documented alongside results.</p></div>
+      </div>
+    </section>
+
+    <section class="section shell" id="work">
+      <div class="section-heading">
+        <div><p class="eyebrow">Selected work</p><h2>Technical project demonstrations</h2></div>
+        <p class="scope-note">Original portfolio demonstrations showing analysis design and code structure. They do not claim clinical validation, publication, or unverified performance results.</p>
+      </div>
+
+      <article class="project project-featured">
+        <div class="project-index">01</div>
+        <div class="project-main">
+          <div class="project-meta"><span>RNA sequencing</span><span>R / DESeq2</span><span>Reproducible analysis</span></div>
+          <h3>RNA-seq differential-expression workflow</h3>
+          <p>A compact DESeq2 analysis template that makes the experimental design explicit, filters low-information features, applies shrinkage, and exports auditable results.</p>
+          <ul class="project-points">
+            <li>Design formula includes treatment and batch effects.</li>
+            <li>Independent filtering, adjusted p-values, and effect sizes are reported together.</li>
+            <li>Checks sample metadata and count-matrix alignment before model fitting.</li>
+          </ul>
+          <div class="artifact-links">
+            <a href="artifacts/rnaseq-deseq2/README.md">Method note <span>↗</span></a>
+            <a href="artifacts/rnaseq-deseq2/analysis.R">View R analysis <span>↗</span></a>
+          </div>
+        </div>
+        <div class="code-window" aria-label="R analysis code excerpt">
+          <div class="code-toolbar"><span></span><span></span><span></span><b>analysis.R</b></div>
+          <pre><code><i>01</i> dds &lt;- DESeqDataSetFromMatrix(
+<i>02</i>   countData = counts,
+<i>03</i>   colData = samples,
+<i>04</i>   design = ~ batch + condition
+<i>05</i> )
+<i>06</i> keep &lt;- rowSums(counts(dds) &gt;= 10) &gt;= 3
+<i>07</i> dds &lt;- DESeq(dds[keep, ])
+<i>08</i> res &lt;- lfcShrink(dds, coef = 3)</code></pre>
+        </div>
+      </article>
+
+      <div class="project-grid">
+        <article class="project compact">
+          <div class="project-index">02</div>
+          <div class="project-main">
+            <div class="project-meta"><span>Single-cell</span><span>Scanpy / scVI</span></div>
+            <h3>Single-cell latent representation and annotation</h3>
+            <p>A donor-aware Scanpy and scVI template covering quality control, highly variable genes, batch-aware latent modeling, clustering, and marker review.</p>
+            <div class="pipeline" aria-label="Project stages"><span>QC</span><b>→</b><span>scVI</span><b>→</b><span>Neighbors</span><b>→</b><span>Markers</span></div>
+            <div class="artifact-links">
+              <a href="artifacts/scrna-scvi/README.md">Method note <span>↗</span></a>
+              <a href="artifacts/scrna-scvi/analysis.py">View Python analysis <span>↗</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project compact">
+          <div class="project-index">03</div>
+          <div class="project-main">
+            <div class="project-meta"><span>Genomics</span><span>GATK / Snakemake</span></div>
+            <h3>Variant discovery workflow architecture</h3>
+            <p>A configuration-driven germline variant workflow that separates samples, references, resources, and execution settings for portable local or cluster runs.</p>
+            <div class="pipeline" aria-label="Project stages"><span>BAM</span><b>→</b><span>GVCF</span><b>→</b><span>Joint call</span><b>→</b><span>Filter</span></div>
+            <div class="artifact-links">
+              <a href="artifacts/variant-workflow/README.md">Method note <span>↗</span></a>
+              <a href="artifacts/variant-workflow/Snakefile">View Snakefile <span>↗</span></a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section capabilities-section" id="capabilities">
+      <div class="shell capabilities-grid">
+        <div class="section-intro"><p class="eyebrow">Capabilities</p><h2>From raw data to a defensible result</h2><p>I organize computational work around explicit inputs, testable assumptions, reproducible environments, and clear handoff documentation.</p></div>
+        <div class="skill-matrix">
+          <div class="skill-row"><span class="skill-number">01</span><div><strong>Analysis &amp; modeling</strong><p>Python, R, data cleaning, exploratory analysis, statistical reasoning, and model evaluation</p></div></div>
+          <div class="skill-row"><span class="skill-number">02</span><div><strong>Transcriptomics</strong><p>DESeq2, Scanpy, scVI, quality control, normalization, batch-aware analysis, differential expression</p></div></div>
+          <div class="skill-row"><span class="skill-number">03</span><div><strong>Genomics</strong><p>GATK, variant discovery concepts, VCF handling, cohort-aware processing, annotation-ready outputs</p></div></div>
+          <div class="skill-row"><span class="skill-number">04</span><div><strong>Reproducible systems</strong><p>Nextflow, Snakemake, Docker, Git, Linux, configuration-driven execution, technical documentation</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section shell" id="education">
+      <div class="education-card">
+        <div><p class="eyebrow">Education</p><h2>Master of Computer and Information Technology</h2></div>
+        <div class="education-details"><strong>University of Pennsylvania</strong><span>Philadelphia, Pennsylvania</span><span>2018–2022</span></div>
+      </div>
+    </section>
+
+    <section class="contact-section">
+      <div class="shell contact-grid">
+        <div><p class="eyebrow">Contact</p><h2>Bioinformatics analysis, ML evaluation, and reproducible pipeline work.</h2></div>
+        <a class="email-link" href="mailto:wamaithaleah485@gmail.com"><span>Email Leah</span><strong>wamaithaleah485@gmail.com</strong><b>↗</b></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell footer-inner"><span>Leah Wamaitha</span><span>Bioinformatics &amp; Machine Learning</span><button type="button" id="print-page">Print portfolio</button></div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
